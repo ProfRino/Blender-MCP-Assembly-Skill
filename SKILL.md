@@ -183,6 +183,7 @@ Apply to every mesh object:
 def finalize(name):
     """Apply transforms, set origin to geometry, shade smooth for the named object."""
     obj = bpy.data.objects[name]
+    bpy.ops.object.select_all(action='DESELECT')   # scope the ops below to `obj` only
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
